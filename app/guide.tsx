@@ -1,3 +1,4 @@
+import {Field} from './fields'
 import {useState,useRef} from 'react'
 import {topics,papers} from './content'
 import {Store,Paper} from './shell'
@@ -23,5 +24,5 @@ function Lesson(){
 export function Guide(props:Store&{i:number}){
  const {i}=props,[title,q,fields,intro,open,link,j]=topics[i]
  return <div className="wrap article"><a href="#observatory" className="text">All topics</a><div className="split intro"><div><small>{fields}</small><h1>{title}</h1><h3>{q}</h3><p>{intro}</p></div><img alt="" src={'/'+i+'.webp'}/></div>
- <div className="reading">{!i?<Lesson/>:<><h2>Where the fields meet</h2><p>{link}</p><a className="text" href={'#topic/'+j}>{topics[j][0]}</a></>}
+ <div className="reading">{!i?<Lesson/>:<><Field i={i}/><h2>Where the fields meet</h2><p>{link}</p><a className="text" href={'#topic/'+j}>{topics[j][0]}</a></>}
  <Question store={props} q={open}/><h2>Related research</h2><p>Sample reading list · Original publications with editorial summaries</p>{papers.map((p,x)=>p[5]===i&&<Paper {...props} i={x} key={x}/>)}<a className="btn" href="#policy">Explore the policy case</a></div></div>}

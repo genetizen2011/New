@@ -1,3 +1,4 @@
+import {Cases} from './fields'
 import {useState} from 'react'
 import {Store} from './shell'
 import {Question} from './guide'
@@ -10,7 +11,7 @@ export function Policy(store:Store){
  <h2>Evidence and trade-offs</h2><p>Open each consideration to examine the claim and a stakeholder perspective. The perspectives are illustrative.</p>
  {cases.map(([s,t,v])=><details key={s} className="list"><summary>{s}</summary><p>{t}</p><p className="violet">{v}</p></details>)}
  <div className="actions"><a className="text" target="_blank" rel="noreferrer" href="https://doi.org/10.1371/journal.pntd.0003864">Brazilian field study</a><a className="text" target="_blank" rel="noreferrer" href="https://www.who.int/publications/i/item/9789240025233">WHO guidance</a></div>
- {review&&decision?<section className="panel"><small>Recorded decision</small><h2>{decision.choice}</h2><p className="whitespace-pre-wrap">{decision.reason}</p><h3>Your priorities</h3>{decision.priorities.map(i=><p key={i}><b>{cases[i][0]}.</b> {cases[i][1]}</p>)}
+ <Cases/>{review&&decision?<section className="panel"><small>Recorded decision</small><h2>{decision.choice}</h2><p className="whitespace-pre-wrap">{decision.reason}</p><h3>Your priorities</h3>{decision.priorities.map(i=><p key={i}><b>{cases[i][0]}.</b> {cases[i][1]}</p>)}
  <h3>Other voices to consider</h3>{cases.filter((_,i)=>!decision.priorities.includes(i)).slice(0,2).map(c=><p key={c[0]}>{c[2]}</p>)}
  <h3 className="amber">What remains uncertain</h3><p>Local disease reduction, long-term ecological effects and the cost of other options remain unresolved. {decision.choice.startsWith('Approve')?'What evidence would make you withdraw support?':'What would justify revisiting the decision if cases rise?'}</p>
  <button className="btn" onClick={()=>show(false)}>Revisit decision</button></section>:<section className="panel"><h2>Record your position</h2>
